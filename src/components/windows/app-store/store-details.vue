@@ -37,7 +37,10 @@ const fields = computed(() => {
 		['Seller:', 'Shawn Losovoj'],
 		['Start Date:', $props.project.startDate],
 		['End Date:', $props.project.endDate],
-		['Tags:', $props.project.tools.join(', ')],
+		[
+			'Tags:',
+			$props.project.tools.join(', '),
+		],
 	];
 });
 

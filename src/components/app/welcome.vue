@@ -11,7 +11,12 @@ const subTitleRef = useTemplateRef('subtitle');
 function setupTextHover(container: HTMLElement | null, type: 'title' | 'subtitle') {
 	if (container) {
 		const children = Array.from(container.children);
-		const letters = type === 'title' ? children : ([Array.from(children[0]?.children || []), Array.from(children[1]?.children || [])]).flat();
+		const letters = type === 'title'
+			? children
+			: ([
+					Array.from(children[0]?.children || []),
+					Array.from(children[1]?.children || []),
+				]).flat();
 		const { min, max, default: baseWeight } = FONT_WEIGHTS[type];
 
 		const animateLetter = (letter: Element, weight: number, duration = 0.25) => {

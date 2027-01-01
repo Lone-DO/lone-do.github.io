@@ -9,7 +9,9 @@ const config = {
 		this.mode = mode;
 		this.isPlugin = mode === 'plugin';
 		this.isProduction = mode === 'production';
-		this.baseUrl = mode === 'plugin' ? '/projects/mac' : '/';
+		this.baseUrl = mode === 'plugin'
+			? '/projects/mac'
+			: '/';
 		return Promise.resolve(this.baseUrl);
 	},
 	sanitizeRoute(path: string) {
@@ -17,7 +19,9 @@ const config = {
 			return false;
 		}
 
-		return this.isPlugin ? path.replace(this.baseUrl, '') : '';
+		return this.isPlugin
+			? path.replace(this.baseUrl, '')
+			: '';
 	},
 };
 
