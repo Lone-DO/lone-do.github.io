@@ -32,7 +32,9 @@ export const vDraggable: Directive = {
 						if (parent) {
 							const x = Number.parseFloat(parent?._gsap?.x) || 0;
 							const y = Number.parseFloat(parent?._gsap?.y) || 0;
-							el.$companions = [{ element: parent, x, y }];
+							el.$companions = [
+								{ element: parent, x, y },
+							];
 							/** TODO: Refactor to a more elegant naming scheme for anchoring nested element */
 							el.setAttribute('data-companions', '');
 						}

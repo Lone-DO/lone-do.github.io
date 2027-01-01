@@ -15,7 +15,10 @@ export const useTooltipStore = defineStore('tooltip-registry', () => {
 	function update(newTarget: TooltipTarget, newOpts?: TooltipOptions) {
 		if (newTarget && newTarget !== target.value) {
 			target.value = newTarget;
-			options.value = { ...initialState, ...newOpts };
+			options.value = {
+				...initialState,
+				...newOpts,
+			};
 		}
 	}
 

@@ -50,7 +50,10 @@ function init(target = $props.target, defaultVisible = false) {
 		popperInstance.value = createPopper(target, tooltip.value, {
 			placement: $props.placement,
 			modifiers: [
-				{ name: 'offset', options: { offset: $props.offset } },
+				{
+					name: 'offset',
+					options: { offset: $props.offset },
+				},
 			],
 		});
 		if (defaultVisible) {
